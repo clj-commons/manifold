@@ -11,6 +11,7 @@
     (java.util.concurrent
       CompletableFuture
       CompletionStage
+      RejectedExecutionException
       TimeoutException)
     (manifold.deferred IDeferred)))
 
@@ -140,6 +141,15 @@
           (= (reduce #(%2 %1) 0 fs)
              @(apply d/chain 0 fs')
              @(apply d/chain' 0 fs')))))))
+
+(deftest test-executor-rejection
+  (let [executor (reify java.util.concurrent.Executor
+                   (execute [_ _]
+                     (throw (RejectedExecutionException. "queue full"))))
+        d (d/deferred executor)]
+    (d/on-realized d (fn [_]) (fn [_]))
+    (is (thrown? RejectedExecutionException
+                 (d/success! d :ok)))))
 
 (deftest test-deferred
   ;; success!
