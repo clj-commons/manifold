@@ -421,6 +421,8 @@
                              (catch Throwable e#
                                #_(.printStackTrace e#)
                                (log/error e# "error in deferred handler"))))))
+             (catch java.util.concurrent.RejectedExecutionException e#
+               (throw e#))
              (catch Throwable e#
                #_(.printStackTrace e#)
                (log/error e# "error in deferred handler")))
