@@ -16,7 +16,9 @@
                                  *unchecked-math* :warn-on-boxed}}
              ;; core.async moved around some internal functions go-off relies on; this profile
              ;; helps test that go-off still works both with the new namespaces and the old
-             :older-core-async {:dependencies [[org.clojure/core.async "1.5.648" :scope "provided"]]}}
+             :older-core-async {:dependencies [[org.clojure/core.async "1.5.648" :scope "provided"]]}
+             ;; `state-machine` moved again in core.async 1.7.701; this profile tests the newest release
+             :newer-core-async {:dependencies [[org.clojure/core.async "1.9.865" :scope "provided"]]}}
   :test-selectors {:default #(not
                                (some #{:benchmark :stress}
                                  (cons (:tag %) (keys %))))
